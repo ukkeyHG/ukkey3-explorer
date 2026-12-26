@@ -1,0 +1,40 @@
+# CSS files generated on startup
+public/css/_theme-selector.scss
+public/css/style.min.css
+
+# Secrets & live per-coin configs (never commit real credentials!)
+.env
+.env.*
+settings.json
+coins/*.json
+!coins/examples/*.json
+*.local.json
+
+# Backups & runtime data
+backups/
+*.bak
+*.bak_*
+*.orig
+logs
+*.log
+pids
+*.pid
+*.seed
+tmp/*.pid
+tmp/*.tmp
+tmp/*/
+
+# Build / coverage / dependencies
+lib-cov
+coverage
+.grunt
+build/Release
+node_modules
+package-lock.json
+
+# Editor & OS junk
+.idea
+.DS_Store
+Thumbs.db
+*.swp
+*~

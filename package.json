@@ -1,0 +1,51 @@
+{
+  "name": "ukkey3-explorer",
+  "version": "1.103.0-ukkey3.1",
+  "private": true,
+  "description": "Multi-coin Dark Cyber Block Explorer (based on eIquidus v1.103.0) with coins/*.json launcher & portal",
+  "scripts": {
+    "coins": "node ./scripts/multi.js list",
+    "start": "node ./scripts/multi.js start",
+    "stop": "node ./scripts/multi.js stop",
+    "prestart": "node ./scripts/multi.js prestart",
+    "sync-blocks": "node ./scripts/multi.js sync index update",
+    "sync-markets": "node ./scripts/multi.js sync market",
+    "sync-peers": "node ./scripts/multi.js sync peers",
+    "sync-masternodes": "node ./scripts/multi.js sync masternodes",
+    "check-blocks": "node ./scripts/multi.js sync index check",
+    "reindex": "node ./scripts/multi.js sync index reindex",
+    "reindex-rich": "node ./scripts/multi.js sync index reindex-rich",
+    "reindex-txcount": "node ./scripts/multi.js sync index reindex-txcount",
+    "reindex-last": "node ./scripts/multi.js sync index reindex-last",
+    "create-backup": "node ./scripts/multi.js create-backup",
+    "restore-backup": "node ./scripts/multi.js restore-backup",
+    "delete-database": "node ./scripts/multi.js delete-database",
+    "apply-theme": "node ./scripts/apply_dark_cyber_theme.js",
+    "start-single": "node --stack-size=10000 ./bin/cluster",
+    "start-instance": "npm run prestart && node --stack-size=10000 ./bin/cluster 1",
+    "test": "node ./node_modules/jasmine/bin/jasmine.js test/*Spec.js",
+    "benchmark": "node ./scripts/benchmark.js"
+  },
+  "dependencies": {
+    "async": "^3.2.6",
+    "bad-words": "^4.0.0",
+    "cookie-parser": "^1.4.7",
+    "debug": "^4.4.0",
+    "decimal.js": "^10.6.0",
+    "express": "^5.1.0",
+    "intl": "^1.2.5",
+    "jsonminify": "^0.4.2",
+    "mongoose": "^9.2.4",
+    "morgan": "^1.10.0",
+    "postman-request": "^2.88.1-postman.42",
+    "pug": "~3.0.3",
+    "qr-image": "^3.2.0",
+    "sass": "^1.86.3",
+    "serve-favicon": "^2.5.0"
+  },
+  "devDependencies": {
+    "forever": "^4.0.3",
+    "jasmine": "^6.1.0",
+    "pm2": "^7.0.1"
+  }
+}

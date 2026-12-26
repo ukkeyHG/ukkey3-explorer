@@ -1,0 +1,382 @@
+/* ==========================================================================
+   ukkey3 Dark Cyber Custom Theme for eIquidus v1.103.0
+   Base Bootstrap theme in settings.json: "darkly"
+   Matches ukkey3 Pool (pool.ukkey3.space) palette & typography.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --uk-bg-base: #070b14;
+  --uk-bg-surface: #0c1222;
+  --uk-bg-card: rgba(17, 25, 45, 0.88);
+  --uk-bg-card-hover: rgba(23, 35, 62, 0.96);
+  --uk-bg-input: #060b16;
+  --uk-border: rgba(148, 163, 184, 0.16);
+  --uk-border-strong: rgba(148, 163, 184, 0.28);
+  --uk-border-glow: rgba(79, 179, 200, 0.42);
+  --uk-text-primary: #cdd6e2;
+  --uk-text-secondary: #8b9bb0;
+  --uk-text-muted: #68788f;
+  --uk-cyan: #4fb3c8;
+  --uk-cyan-soft: rgba(79, 179, 200, 0.14);
+  --uk-gold: #cfa355;
+  --uk-gold-soft: rgba(207, 163, 85, 0.14);
+  --uk-emerald: #4ea885;
+  --uk-emerald-soft: rgba(78, 168, 133, 0.14);
+  --uk-rose: #c76f7e;
+  --uk-shadow: 0 10px 30px rgba(2, 6, 23, 0.45);
+  --uk-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+  --uk-font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html,
+body {
+  background-color: var(--uk-bg-base) !important;
+  color: var(--uk-text-primary) !important;
+  font-family: var(--uk-font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(900px 420px at 12% -6%, rgba(34, 211, 238, 0.13), transparent 60%),
+    radial-gradient(760px 380px at 88% 0%, rgba(167, 139, 250, 0.11), transparent 58%),
+    radial-gradient(640px 320px at 50% 100%, rgba(251, 191, 36, 0.05), transparent 60%) !important;
+  background-attachment: fixed !important;
+}
+
+a {
+  color: var(--uk-cyan) !important;
+  text-decoration: none;
+  transition: color 0.18s ease;
+
+  &:hover {
+    color: #74c7d9 !important;
+  }
+}
+
+/* Header & Side Navigation */
+#main-header,
+#main-header-side,
+#side-nav-bar,
+#side-offcanvas .offcanvas-body {
+  background: rgba(7, 11, 20, 0.86) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: var(--uk-border) !important;
+}
+
+#main-header,
+#main-header-side {
+  border-bottom: 1px solid var(--uk-border) !important;
+  box-shadow: 0 4px 20px rgba(2, 6, 23, 0.35);
+}
+
+.navbar-brand {
+  color: #e2e8f0 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+}
+
+.navbar-nav .nav-link {
+  color: var(--uk-text-secondary) !important;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.18s ease;
+
+  &:hover {
+    color: var(--uk-text-primary) !important;
+    background: rgba(148, 163, 184, 0.09);
+  }
+}
+
+.navbar-nav .nav-item.active .nav-link,
+.navbar-nav .nav-link.active {
+  color: var(--uk-cyan) !important;
+  background: var(--uk-cyan-soft) !important;
+  border: 1px solid rgba(79, 179, 200, 0.32);
+}
+
+/* Cards & Summary Panels */
+.card,
+.card.border-0 {
+  background: var(--uk-bg-card) !important;
+  border: 1px solid var(--uk-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--uk-shadow);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--uk-border-strong) !important;
+  }
+}
+
+.card-header,
+.card-default.border-0 > .card-header {
+  background: rgba(12, 18, 34, 0.88) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--uk-border) !important;
+  color: #e2e8f0 !important;
+  font-weight: 600;
+}
+
+.card-body,
+.card > .card-body {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--uk-text-primary) !important;
+}
+
+#nethashChart,
+#difficultyChart {
+  border-radius: 0 0 13px 13px;
+}
+
+hr {
+  border-color: var(--uk-border) !important;
+  opacity: 1;
+}
+
+#pnlOne,
+#pnlTwo,
+#pnlThree,
+#pnlFour,
+#pnlFive {
+  border: 1px solid var(--uk-border) !important;
+
+  &:hover {
+    border-color: var(--uk-border-glow) !important;
+  }
+
+  .card-header {
+    font-size: 0.84rem;
+    letter-spacing: 0.02em;
+    color: var(--uk-text-secondary) !important;
+  }
+
+  .header-panel {
+    font-family: var(--uk-font-mono);
+    color: var(--uk-cyan);
+    font-weight: 600;
+  }
+}
+
+#spnMasternodeCountOnline {
+  color: var(--uk-emerald) !important;
+}
+
+#spnMasternodeCountOffline {
+  color: var(--uk-gold) !important;
+}
+
+/* Search Bar & Inputs */
+.form-control,
+.form-select {
+  background-color: var(--uk-bg-input) !important;
+  border: 1px solid var(--uk-border-strong) !important;
+  color: var(--uk-text-primary) !important;
+  border-radius: 8px !important;
+  font-family: var(--uk-font-mono);
+  font-size: 0.9rem;
+
+  &:focus {
+    border-color: var(--uk-cyan) !important;
+    box-shadow: 0 0 0 3px rgba(79, 179, 200, 0.16) !important;
+  }
+
+  &::placeholder {
+    color: var(--uk-text-muted) !important;
+  }
+}
+
+.btn-success,
+.btn-primary {
+  background: linear-gradient(135deg, #2d8ca3, #4fb3c8) !important;
+  border-color: rgba(79, 179, 200, 0.5) !important;
+  color: #061019 !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+}
+
+/* Tables & DataTables */
+.card .dataTables_wrapper {
+  border: 0 !important;
+
+  > .row:first-child {
+    margin: 0 !important;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--uk-border);
+    background: rgba(10, 16, 30, 0.45);
+
+    > div:first-child > .dataTables_length,
+    > div:first-child,
+    > div:last-child,
+    > div:nth-child(2) > .dataTables_filter {
+      border: 0 !important;
+    }
+  }
+
+  > .row:last-child {
+    margin: 0 !important;
+    padding: 8px 12px;
+    border: 0 !important;
+    border-top: 1px solid var(--uk-border) !important;
+    background: rgba(10, 16, 30, 0.45);
+  }
+}
+
+.table,
+table.dataTable {
+  color: var(--uk-text-primary) !important;
+  border-color: var(--uk-border) !important;
+
+  > thead > tr,
+  > thead > tr > th {
+    --bs-table-bg: transparent;
+    --bs-table-accent-bg: transparent;
+  }
+
+  thead th {
+    background: rgba(10, 16, 30, 0.92) !important;
+    color: var(--uk-text-secondary) !important;
+    border-bottom: 1px solid var(--uk-border-strong) !important;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+
+  tbody td {
+    background: transparent !important;
+    border-color: rgba(148, 163, 184, 0.1) !important;
+    vertical-align: middle;
+  }
+
+  tbody tr:nth-of-type(odd) td {
+    background: rgba(12, 18, 34, 0.35) !important;
+  }
+
+  tbody tr:hover td {
+    background: rgba(79, 179, 200, 0.07) !important;
+  }
+}
+
+/* Tabs (Rich List / Markets) */
+.nav-tabs {
+  border-bottom: 1px solid var(--uk-border) !important;
+  gap: 6px;
+  margin-bottom: 8px;
+
+  > .nav-item > .nav-link {
+    background: rgba(12, 18, 34, 0.65) !important;
+    border: 1px solid var(--uk-border) !important;
+    border-radius: 10px 10px 0 0 !important;
+    color: var(--uk-text-secondary) !important;
+    font-weight: 500;
+    transition: all 0.18s ease;
+
+    &:hover {
+      color: var(--uk-text-primary) !important;
+      border-color: var(--uk-border-strong) !important;
+    }
+
+    &.active {
+      background: var(--uk-cyan-soft) !important;
+      border-color: rgba(79, 179, 200, 0.42) !important;
+      color: var(--uk-cyan) !important;
+      font-weight: 600;
+    }
+  }
+}
+
+.tab-pane > .card {
+  border-radius: 14px !important;
+}
+
+.wealth-dist-color-box {
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.breakWord,
+td.addrCol,
+td.txCol,
+.mono {
+  font-family: var(--uk-font-mono);
+  font-size: 0.85rem;
+}
+
+/* Pagination */
+.pagination .page-link {
+  background-color: rgba(12, 18, 34, 0.85) !important;
+  border-color: var(--uk-border) !important;
+  color: var(--uk-text-secondary) !important;
+
+  &:hover {
+    background-color: var(--uk-cyan-soft) !important;
+    color: var(--uk-cyan) !important;
+  }
+}
+
+.pagination .page-item.active .page-link {
+  background-color: var(--uk-cyan) !important;
+  border-color: var(--uk-cyan) !important;
+  color: #061019 !important;
+  font-weight: 600;
+}
+
+/* Badges & Alerts */
+.badge a {
+  color: inherit !important;
+}
+
+.badge.bg-success {
+  background-color: var(--uk-emerald-soft) !important;
+  color: var(--uk-emerald) !important;
+  border: 1px solid rgba(78, 168, 133, 0.35);
+}
+
+.badge.bg-warning {
+  background-color: var(--uk-gold-soft) !important;
+  color: var(--uk-gold) !important;
+  border: 1px solid rgba(207, 163, 85, 0.35);
+}
+
+.badge.bg-danger {
+  background-color: rgba(199, 111, 126, 0.15) !important;
+  color: var(--uk-rose) !important;
+  border: 1px solid rgba(199, 111, 126, 0.35);
+}
+
+.alert-warning {
+  background: var(--uk-gold-soft) !important;
+  border: 1px solid rgba(207, 163, 85, 0.35) !important;
+  color: #e6cb92 !important;
+  border-radius: 10px !important;
+}
+
+/* Footer */
+#footer-container {
+  background: rgba(7, 11, 20, 0.88) !important;
+  border-top: 1px solid var(--uk-border) !important;
+  color: var(--uk-text-secondary) !important;
+  backdrop-filter: blur(12px);
+}
+
+#lblBlockcount,
+#lblConnections {
+  font-family: var(--uk-font-mono);
+  background: var(--uk-cyan-soft) !important;
+  color: var(--uk-cyan) !important;
+  border: 1px solid rgba(79, 179, 200, 0.28) !important;
+  border-radius: 999px !important;
+  padding: 4px 10px !important;
+  margin-left: 6px;
+}
