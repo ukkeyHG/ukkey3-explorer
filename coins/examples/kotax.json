@@ -666,7 +666,7 @@
     "check_timeout": 250,
     "save_stats_after_sync_blocks": 100,
     "show_sync_msg_when_syncing_more_than_blocks": 1000,
-    "supply": "GETINFO",
+    "supply": "TXOUTSET",
     "batch_size": 5000,
     "elastic_stack_size": 4096,
     "wait_for_bulk_database_save": true,
