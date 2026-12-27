@@ -261,7 +261,7 @@
       "show_title": true,
       "show_description": true
     },
-    "genesis_block": "850ab269f8057c18af5f0648e8cf22f9524d41d9cc3ff94175ac75dfc422fd71",
+    "genesis_block": "5a5992d1756be30935edf4c1b0249fdc189367e2f16a29ce4c3e8a0613e895a9",
     "multi_algorithm": {
       "show_algo": false,
       "key_name": "pow_algo"
