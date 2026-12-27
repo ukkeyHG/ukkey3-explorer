@@ -1429,8 +1429,8 @@ if (lib.is_locked([database]) == false) {
                   const newPeers = process_peer_object(peerList, {
                     address: address,
                     port: port,
-                    protocol: peer.protocol,
-                    version: peer.version,
+                    protocol: body[i].version,
+                    version: body[i].subver.replace(/\//g, ''),
                     country: peer.country,
                     country_code: peer.country_code,
                     ipv6: (address && address.length > 15)
