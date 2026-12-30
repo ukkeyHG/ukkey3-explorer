@@ -6,6 +6,7 @@ var express = require('express'),
     cookieParser = require('cookie-parser'),
     settings = require('./lib/settings'),
     routes = require('./routes/index'),
+    createWalletRouter = require('./routes/wallet'),
     lib = require('./lib/explorer'),
     db = require('./lib/database'),
     package_metadata = require('./package.json');
@@ -173,6 +174,10 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 // routes
+// Opt-in wallet API: only enabled when settings.wallet_api.enabled === true
+if (settings.wallet_api && settings.wallet_api.enabled === true) {
+  app.use('/api', createWalletRouter());
+}
 app.use('/api', nodeapi.app);
 app.use('/', routes);
 
