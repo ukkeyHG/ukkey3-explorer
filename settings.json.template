@@ -1894,5 +1894,20 @@
     //                If set to false, the benchmark script will assume you have already created the MongoDB user in the correct database as indicated above
     //                NOTE: If you have MongoDB authentication enabled you must set this value to false and create the user and database manually. Enabling this option while MongoDB authentication is enabled will prevent the benchmark script from running properly.
     "auto_add_user": true
+  },
+
+  // wallet_api: Opt-in API endpoints for non-custodial PWA wallets (/api/utxos/:address, /api/txs/:address, /api/broadcast)
+  //             Requires addressindex=1 and txindex=1 on the coin daemon. Disabled by default so other coins are unaffected.
+  "wallet_api": {
+    // enabled: Enable/disable the wallet API endpoints (default: false)
+    "enabled": false,
+    // trust_proxy: Trust X-Real-IP / X-Forwarded-For headers only when the direct connection is from localhost (e.g. Nginx)
+    "trust_proxy": true,
+    // allowed_origins: Exact origin URLs allowed by CORS to call the wallet API from a browser
+    "allowed_origins": [
+      "https://wallet.ukkey3.space",
+      "https://ukkeyhg.github.io",
+      "https://explorer.ukkey3.space"
+    ]
   }
 }
