@@ -147,18 +147,36 @@ function createWalletRouter() {
       ]);
 
       const height = Number(blockCount) || 0;
+      const COINBASE_MATURITY = 101;
       const utxos = Array.isArray(rawUtxos)
-        ? rawUtxos.map((u) => {
-            const confirmations = u.height > 0 ? Math.max(0, height - u.height + 1) : 0;
-            return {
-              txid: u.txid,
-              vout: u.outputIndex,
-              satoshis: u.satoshis,
-              height: u.height,
-              confirmations,
-              script: u.script,
-            };
-          })
+        ? await Promise.all(
+            rawUtxos.map(async (u) => {
+              const confirmations = u.height > 0 ? Math.max(0, height - u.height + 1) : 0;
+              let coinbase = typeof u.coinbase === 'boolean' ? u.coinbase : null;
+
+              // Only inspect coinbase flag for UTXOs below maturity to minimize RPC load
+              if (coinbase === null && confirmations < COINBASE_MATURITY) {
+                try {
+                  const txout = await rpcCall('gettxout', [u.txid, u.outputIndex, true]);
+                  if (txout && typeof txout.coinbase === 'boolean') {
+                    coinbase = txout.coinbase;
+                  }
+                } catch {
+                  // Keep coinbase as null if lookup fails (wallet falls back safely)
+                }
+              }
+
+              return {
+                txid: u.txid,
+                vout: u.outputIndex,
+                satoshis: u.satoshis,
+                height: u.height,
+                confirmations,
+                coinbase,
+                script: u.script,
+              };
+            })
+          )
         : [];
 
       const balanceSat = utxos.reduce((sum, u) => sum + Number(u.satoshis || 0), 0);
