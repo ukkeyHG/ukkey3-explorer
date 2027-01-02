@@ -170,7 +170,7 @@ if (reloadWebserver == true) {
         exit();
       });
     } else {
-      const request = require('postman-request');
+      const request = require('../lib/httpRequest');
 
       // try executing the restart explorer api
       request({uri: `http://localhost:${settings.webserver.port}/system/restartexplorer`, timeout: 1000}, function (error, response, summary) {
